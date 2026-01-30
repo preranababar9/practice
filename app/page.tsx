@@ -1,65 +1,212 @@
+"use client";
 import Image from "next/image";
+import React from "react";
 
 export default function Home() {
+
+  interface IFormData {
+  username: string;
+  phone: string;
+  email: string;
+  country: string;
+  hobbies: string[];
+  enjoying: boolean;
+  message: string;
+};
+
+document.cookie = "name=prerana";
+  const [formData, setFormData] = React.useState<IFormData>({
+    username: "",
+    phone: "",
+    email: "",
+    country: "",
+    hobbies: [],
+    enjoying: false,
+    message: "",
+  });
+
+// const handleChange = (
+//   e: React.ChangeEvent<
+//     HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+//   >
+// ) => { 
+//   const { name, type } = e.target;
+
+//   // ✅ MULTI SELECT HANDLING
+//   if (name === "hobbies") {
+//     const selectedOptions = Array.from(
+//       (e.target as HTMLSelectElement).selectedOptions,
+//       (option) => option.value
+//     );
+
+//     setFormData((prev) => ({
+//       ...prev,
+//       hobbies: selectedOptions,
+//     }));
+//     return;
+//   }
+
+//   // ✅ CHECKBOX
+//   if (type === "checkbox") {
+//     const checked = (e.target as HTMLInputElement).checked;
+//     setFormData((prev) => ({ ...prev, [name]: checked }));
+//     return;
+//   }
+
+//   // ✅ NORMAL INPUTS
+//   const value = (e.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement).value;
+//   setFormData((prev) => ({ ...prev, [name]: value }));
+// };
+
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    alert("Form submitted successfully!");
+
+    // check if all required fields are filled
+    const { username, phone, email, country, message } = formData;
+    if (!username || !phone || !email || !country || !message) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
+    localStorage.setItem("formData", JSON.stringify(formData));
+    sessionStorage.setItem("formData", JSON.stringify(formData));
+
+    // Reset form
+    setFormData({
+      username: "",
+      phone: "",
+      email: "",
+      country: "",
+      hobbies: [],
+      enjoying: false,
+      message: "",
+    });
+    console.log(formData);
+    
+
+
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="my-auto w-full h-full flex flex-col p-10 justify-center items-center gap-5">
+
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <div className="grid grid-cols-2 gap-5">
+          {/* name  */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="username">Username:</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              value={formData.username}
+              onChange={(e) => setFormData((prev) => ({...prev, username:e.target.value}))}
+              className="border border-black outline-none p-1.5 rounded-lg"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* phone  */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="phone">Phone Number:</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              value={formData.phone}
+              onChange={(e) => setFormData((prev) => ({...prev, phone:e.target.value}))}
+              className="border border-black outline-none p-1.5 rounded-lg"
+            />
+          </div>
         </div>
-      </main>
+
+        {/* email  */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={(e) => setFormData((prev) => ({...prev, email: e.target.value}))}
+            className="border border-black outline-none p-1.5 rounded-lg"
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-5">
+          {/* single select dropdown  */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="country">Country:</label>
+            <select
+              id="country"
+              name="country"
+              value={formData.country}
+              onChange={(e) => setFormData((prev) => ({...prev, country:e.target.value}))}
+              className="border border-black outline-none p-2 rounded-lg"
+            >
+              <option value="usa">USA</option>
+              <option value="canada">Canada</option>
+              <option value="uk">UK</option>
+              <option value="australia">Australia</option>
+            </select>
+          </div>
+
+          {/* multiple select dropdown */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="hobbies">Hobbies:</label>
+            <select
+              id="hobbies"
+              name="hobbies"
+              value={formData.hobbies}
+              // onChange={(e) => setFormData((prev) => ({...prev, hobbies:e.target.checked}))}
+              multiple
+              className="border border-black outline-none p-2 rounded-lg"
+            >
+              <option value="reading">Reading</option>
+              <option value="traveling">Traveling</option>
+              <option value="gaming">Gaming</option>
+              <option value="cooking">Cooking</option>
+            </select>
+          </div>
+        </div>
+
+        {/* boolean  */}
+        <div className="flex gap-3 items-center">
+          <label className="flex items-center gap-3 cursor-pointer">
+            <span>Are you enjoying?</span>
+            <div className="relative">
+              <input
+                type="checkbox"
+                id="enjoying"
+                name="enjoying"
+                checked={formData.enjoying}
+                onChange={(e) => setFormData((prev) => ({...prev, enjoying:e.target.checked}))}
+                className="peer sr-only"
+              />
+              <div className="w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-blue-500 transition-colors"></div>
+              <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full peer-checked:translate-x-5 transition-transform"></div>
+            </div>
+          </label>
+        </div>
+
+        {/* message  */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="message">Message:</label>
+          <textarea
+            id="message"
+            name="message"
+            value={formData.message}
+            onChange={(e) => setFormData((prev) => ({...prev, message:e.target.value}))}
+            className="border border-black outline-none p-1.5 rounded-lg"
+          ></textarea>
+        </div>
+
+        <button className="bg-blue-400 hover:bg-blue-500 text-white rounded-2xl p-2 cursor-pointer w-full">
+          Submit
+        </button>
+      </form>
     </div>
   );
 }

@@ -24,3 +24,9 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer components{
+  .input  {
+  @apply  border border-black outline-none p-1.5 rounded-lg
+  }
+}
