@@ -1,7 +1,9 @@
 "use client";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 const page = () => {
+   const router = useRouter();
   const [formData, setFormData] = React.useState({
     name: "",
     email: "",
@@ -16,7 +18,7 @@ const page = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     console.log("=== FORM SUBMITTED ===");
-    console.log("Form data:", formData);
+    console.log("Form data:", formData);  
 
     setIsLoading(true);
     setMessage("");
@@ -34,9 +36,9 @@ const page = () => {
         }),
       });
 
-      console.log("2. Response received:", response.status, response.statusText);
       const data = await response.json();
       console.log("3. Response data:", data);
+      router.push("/users")
 
       if (response.ok) {
         console.log("4. Signup successful!");

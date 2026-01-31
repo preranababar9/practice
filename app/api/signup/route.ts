@@ -7,9 +7,7 @@ export async function POST(request: NextRequest) {
 
   try {
     // Connect to database
-    console.log("1. Attempting to connect to database...");
     await connectDB();
-    console.log("2. Database connected successfully!");
 
     // Get data from request body
     console.log("3. Parsing request body...");
